@@ -24,7 +24,7 @@ const signIn = async (req, res) => {
   let user = await userModel.findOne({ email });
 
   if (user && bcrypt.compareSync(password, user.password)) {
-    let token = jwt.sign({ id: user.id, name: user.name }, "mynameiswala");
+    let token = jwt.sign({ id: user.id, name: user.name }, process.env.SECRET_KEY);
     res.json({ message: "success", token });
   } else {
     res.json({ message: "user not found or password incorrect" });

@@ -2,9 +2,7 @@ import mongoose from "mongoose";
 
 export function dbConnection() {
   mongoose
-    .connect(
-      "mongodb+srv://yousfiwala:lmaoll@blog.wgefoef.mongodb.net/blog-wala"
-    )
+    .connect(process.env.DATA_LINK)
     .then((result) => {
       console.log("db connected");
     })
